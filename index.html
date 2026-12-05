@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GrillMaster POS</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>🔥 GrillMaster <span>POS</span></h1>
+    <nav>
+      <button data-view="pos" class="active">New Order</button>
+      <button data-view="orders">Orders</button>
+      <button data-view="products">Products</button>
+      <button data-view="customers">Customers</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- New order screen -->
+    <section id="view-pos" class="view active">
+      <div class="pos-layout">
+        <div>
+          <div class="toolbar">
+            <input type="search" id="menu-search" placeholder="Search menu..." aria-label="Search menu">
+            <div id="category-filter" class="chips">
+              <button class="active" data-category="All">All</button>
+              <button data-category="Burgers">Burgers</button>
+              <button data-category="Fries">Fries</button>
+              <button data-category="Drinks">Drinks</button>
+            </div>
+          </div>
+          <div id="menu-grid" class="menu-grid"></div>
+        </div>
+
+        <aside class="cart" id="cart">
+          <h2 id="cart-title">Order Summary</h2>
+          <label>Customer
+            <select id="cart-customer"></select>
+          </label>
+          <ul id="cart-items"></ul>
+          <div class="fields">
+            <label>Discount (%)
+              <input type="number" id="cart-discount" min="0" max="100" value="0">
+            </label>
+            <label>Payment
+              <select id="cart-payment">
+                <option>Cash</option>
+                <option>Card</option>
+              </select>
+            </label>
+          </div>
+          <dl class="totals">
+            <div><dt>Subtotal</dt><dd id="subtotal"></dd></div>
+            <div><dt>Discount</dt><dd id="discount-amount"></dd></div>
+            <div class="grand"><dt>Total</dt><dd id="total"></dd></div>
+          </dl>
+          <button id="place-order" class="btn primary">Place Order</button>
+          <button id="clear-cart" class="btn">Clear</button>
+        </aside>
+      </div>
+      <a href="#cart" id="cart-jump" class="cart-jump"></a>
+    </section>
+
+    <section id="view-orders" class="view">
+      <div class="toolbar">
+        <h2>Orders</h2>
+        <input type="search" id="order-search" placeholder="Search by order no. or customer" aria-label="Search orders">
+      </div>
+      <div id="order-stats" class="stats"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="order-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-products" class="view">
+      <div class="toolbar">
+        <h2>Products</h2>
+        <input type="search" id="product-search" placeholder="Search products" aria-label="Search products">
+        <button id="add-product" class="btn primary">+ Add Product</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Actions</th></tr></thead>
+          <tbody id="product-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-customers" class="view">
+      <div class="toolbar">
+        <h2>Customers</h2>
+        <input type="search" id="customer-search" placeholder="Search customers" aria-label="Search customers">
+        <button id="add-customer" class="btn primary">+ Add Customer</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Orders</th><th>Actions</th></tr></thead>
+          <tbody id="customer-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- One reusable popup for forms and receipts -->
+  <dialog id="modal">
+    <form id="modal-form">
+      <h2 id="modal-title"></h2>
+      <div id="modal-body"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="modal-cancel">Close</button>
+        <button type="submit" class="btn primary" id="modal-save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pos.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/customers.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
